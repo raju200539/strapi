@@ -1,3 +1,69 @@
+# 🛠️ Strapi Monorepo Setup & Configuration
+
+This repository documents the completion of the technical assessment to clone, configure, and run the Strapi Monorepo locally. The objective was to explore the project architecture and verify the Admin Panel functionality by creating a custom content type.
+
+## 🚀 Quick Summary
+* **Approach:** Monorepo build (Source Code) utilized instead of the standard `create-strapi-app` CLI.
+* **Environment:** Migrated to **GitHub Codespaces** to ensure a stable build environment.
+* **Status:** Setup complete, Admin Panel verified, Content Type created.
+
+---
+
+## 🛠️ Setup Process & Challenges
+
+I initially attempted the setup on a local machine, but due to the resource intensity of building the entire monorepo (70+ packages), I encountered memory constraints. To resolve this and simulate a cloud-native workflow, I pivoted to **GitHub Codespaces**.
+
+### 1. Installation
+I followed the manual build process to ensure I was working with the core source code.
+
+```bash
+# Clone the repo
+git clone [https://github.com/strapi/strapi.git](https://github.com/strapi/strapi.git)
+
+# Install dependencies (Root level)
+yarn install
+
+# Build the source code
+yarn build
+2. Running the Admin Panel
+I utilized the examples/getstarted project to verify the build. This directory is pre-configured to use the local packages built in the previous step.
+
+Bash
+cd examples/getstarted
+yarn develop
+This successfully started the server on Port 1337, allowing me to access the dashboard.
+
+📂 Project Exploration
+During the configuration, I explored the folder structure to understand the monorepo architecture:
+
+packages/: Contains the core source code. It separates the backend logic (core) from the frontend UI (admin).
+
+examples/: A crucial directory for contributors. It provides a sandbox to test changes without generating a fresh app every time.
+
+src/api/: After creating my Content Type in the Admin Panel, I verified that the schema files were generated here automatically.
+
+✅ Deliverables
+1. Custom Content Type
+I created a collection type named "Product" with the following schema:
+
+Name (Text)
+
+Description (Rich Text)
+
+Price (Number)
+
+2. 🎥 Video Walkthrough
+A walkthrough video demonstrating the server run, folder structure exploration, and the Admin Panel verification is attached below:
+
+[Link to Loom Video will be updated here]
+
+Task executed by Padidapu Venkata Pathiraju
+
+
+
+
+
+
 <p align="center">
   <a href="https://strapi.io/#gh-light-mode-only">
     <img src="https://strapi.io/assets/strapi-logo-dark.svg" width="318px" alt="Strapi logo" />
